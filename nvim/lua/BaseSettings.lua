@@ -5,7 +5,11 @@ vim.g.mapleader = ','
 vim.g.maplocalleader = ','
 
 -- Set path for Python provider.
-vim.g.python3_host_prog = "C:\\Users\\Jorge.Manzanarez\\AppData\\Local\\Programs\\Python\\Launcher\\py.exe"
+vim.g.python3_host_prog = 
+    ""
+
+-- Set default terminal shell.
+-- opt.shell = "powershell.exe"
 
 -- [[ Setting options ]]
 
@@ -22,14 +26,17 @@ opt.wrap = false
 opt.mouse = 'a'
 
 -- Sync clipboard between OS and Neovim.
---  Schedule the setting after `UiEnter` because it can increase startup-time.
---  Remove this option if you want your OS clipboard to remain independent.
---  See `:help 'clipboard'`
-vim.schedule(function()
-  opt.clipboard = 'unnamedplus'
-end)
+-- Schedule the setting after `UiEnter` because it can increase startup-time.
+-- Remove this option if you want your OS clipboard to remain independent.
+-- See `:help 'clipboard'`
+vim.schedule(
+    function()
+      opt.clipboard = 'unnamedplus'
+    end
+)
 
--- Case-insensitive searching UNLESS \C or one or more capital letters in the search term
+-- Case-insensitive searching UNLESS \C or one or 
+-- more capital letters in the search term
 opt.ignorecase = true
 opt.smartcase = true
 
@@ -44,17 +51,23 @@ opt.splitbelow = true
 --  See `:help 'list'`
 --  and `:help 'listchars'`
 opt.list = true
-opt.listchars = { tab = '» ', trail = '·', nbsp = '␣' }
+opt.listchars = 
+    { 
+        tab = '» ', 
+        trail = '·', 
+        nbsp = '␣' 
+    }
 
 -- Show which line your cursor is on
 -- opt.cursorline = true
 
--- Case-insensitive searching UNLESS \C or one or more capital letters in the search term
+-- Case-insensitive searching UNLESS \C or one or 
+-- more capital letters in the search term
 opt.ignorecase = true
 opt.smartcase = true
 
--- Indentation settings for using 4 spaces instead of tabs.  Do not change
--- 'tabstop' from its default value of 8 with this setup.
+-- Indentation settings for using 4 spaces instead of tabs.
+-- Do not change 'tabstop' from its default value of 8 with this setup.
 opt.shiftwidth=4
 opt.softtabstop=4
 opt.expandtab = true
@@ -65,4 +78,24 @@ opt.textwidth=80
 opt.termguicolors = true
 
 -- Set colorscheme
-vim.cmd([[colorscheme desert]])
+vim.cmd(
+    [[colorscheme desert]]
+)
+
+-- Associate .puml extension with 'puml' filetype
+vim.filetype.add({
+    extension = {
+        puml = "plantuml",
+    },
+})
+
+-- Associate various VBA-Excel file exports as 'vb' filetype.
+vim.filetype.add({
+  extension = {
+    bas = "vb",
+    cls = "vb",
+    frm = "vb",
+    doccls = "vb",
+    twin = "vb",
+  },
+})
